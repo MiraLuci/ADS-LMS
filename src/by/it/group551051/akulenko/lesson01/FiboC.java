@@ -22,9 +22,35 @@ public class FiboC {
     }
 
     long fasterC(long n, int m) {
-        //Интуитивно найти решение не всегда просто и
-        //возможно потребуется дополнительный поиск информации
-        return -1L;
+        // 1. Находим период Пизано для числа m
+        long period = 0;
+        long prev = 0;
+        long curr = 1;
+
+        // Ищем, когда пара (0, 1) повторится снова
+        do {
+            long next = (prev + curr) % m;
+            prev = curr;
+            curr = next;
+            period++;
+        } while (prev != 0 || curr != 1);
+
+        // 2. Берем n по модулю периода
+        long newN = n % period;
+
+        // 3. Вычисляем newN-е число Фибоначчи по модулю m
+        if (newN == 0) return 0;
+        if (newN == 1) return 1;
+
+        long a = 0;
+        long b = 1;
+        for (long i = 2; i <= newN; i++) {
+            long temp = (a + b) % m;
+            a = b;
+            b = temp;
+        }
+
+        return b;
     }
 
 
