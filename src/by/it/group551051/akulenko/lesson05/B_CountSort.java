@@ -39,10 +39,26 @@ public class B_CountSort {
             points[i] = scanner.nextInt();
         }
         //тут реализуйте логику задачи с применением сортировки подсчетом
+        int[] count = new int[11]; //массив для подсчёта частот
+        for (int i = 0; i < n; i++) { //считает частоту каждого числа
+            count[points[i]]++;
+        }
 
+        //подсчёт префиксных сумм
+        for (int i = 1; i <= 10; i++) {
+            count[i] += count[i - 1];
+        }
+
+        //создаём массив и расставляем элемент с конца
+        int[] sorted = new int[n];
+        for (int i = n - 1; i >= 0; i--) {
+            int value = points[i];
+            sorted[count[value] - 1] = value; //переставляем на нужную позицию
+            count[value]--;                   //уменьшаем счетчик
+        }
 
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
-        return points;
+        return sorted;
     }
 
 }
