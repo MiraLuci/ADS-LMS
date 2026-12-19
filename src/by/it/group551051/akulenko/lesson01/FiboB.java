@@ -23,8 +23,25 @@ public class FiboB {
     }
 
     BigInteger fastB(Integer n) {
-        //здесь нужно реализовать вариант с временем O(n) и памятью O(n)
-        return BigInteger.valueOf(-1L);
+        // Если n равно 0 или 1, возвращаем само число (базовые случаи)
+        if (n < 2) {
+            return BigInteger.valueOf(n);
+        }
+
+        // Создаем вспомогательный массив размера n + 1
+        // Память O(n), как и требуется в задании
+        BigInteger[] fib = new BigInteger[n + 1];
+
+        fib[0] = BigInteger.ZERO;
+        fib[1] = BigInteger.ONE;
+
+        // Заполняем массив по порядку. Время O(n).
+        for (int i = 2; i <= n; i++) {
+            fib[i] = fib[i - 1].add(fib[i - 2]);
+        }
+
+        // Возвращаем последний вычисленный элемент
+        return fib[n];
     }
 
 }
