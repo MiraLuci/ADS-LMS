@@ -1,6 +1,7 @@
 package by.it.group551051.akulenko.lesson02;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 /*
 Даны интервальные события events
@@ -25,14 +26,32 @@ public class B_Sheduler {
     }
 
     List<Event> calcStartTimes(Event[] events, int from, int to) {
+        List<Event> result;
+        result = new ArrayList<>();
+
+        // спсиок для фильтрованных событий
+        List<Event> filtered = new ArrayList<>();
+
         //Events - события которые нужно распределить в аудитории
         //в период [from, int] (включительно).
         //оптимизация проводится по наибольшему числу непересекающихся событий.
         //Начало и конец событий могут совпадать.
-        List<Event> result;
-        result = new ArrayList<>();
-        //ваше решение.
+        for (Event e : events) {
+            if (e.start >= from && e.stop <= to) {
+                filtered.add(e);
+            }
+        }
 
+        filtered.sort(Comparator.comparingInt(e -> e.stop));
+
+        int currentEndTime = from;
+
+        for (Event e : filtered) {
+            if (e.start >= currentEndTime) {
+                result.add(e);
+                currentEndTime = e.stop;
+            }
+        }
 
         return result;          //вернем итог
     }
