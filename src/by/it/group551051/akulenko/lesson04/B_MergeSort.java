@@ -48,10 +48,46 @@ public class B_MergeSort {
         // тут ваше решение (реализуйте сортировку слиянием)
         // https://ru.wikipedia.org/wiki/Сортировка_слиянием
 
-
-        //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
+        //сортировка
+        mergeSort(a, 0, n - 1);
         return a;
     }
 
+    private void mergeSort(int[] a, int left, int right) {
+        if (left >= right) return;
+        int mid = (left + right) / 2;
+        mergeSort(a, left, mid); //сортируем левую часть
+        mergeSort(a, mid + 1, right); //сортируем правую
+        merge(a, left, mid, right); //сливаем
+    }
 
+    //метод слияния
+    private void merge(int[] a, int left, int mid, int right) {
+        int[] temp = new int[right - left + 1]; //временный массив
+
+        int i = left; //левая часть
+        int j = mid + 1; //правая
+        int k = 0; //временный массив
+
+        //если есть элементы в частях, то берем меньший элемент
+        while (i <= mid && j <= right) {
+            if (a[i] <= a[j]) {
+                temp[k++] = a[i++];
+            } else {
+                temp[k++] = a[j++];
+            }
+        }
+
+        while (i <= mid) {
+            temp[k++] = a[i++]; //дописываем элементы из левой части
+        }
+        while (j <= right) {
+            temp[k++] = a[j++]; //дописываем элементы из правой
+        }
+
+        //возвращаем полученное значение в исходный массив
+        for (int p = 0; p < temp.length; p++) {
+            a[left + p] = temp[p];
+        }
+    }     //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
 }
