@@ -51,6 +51,25 @@ public class A_LIS {
             m[i] = scanner.nextInt();
         }
         int result = 0;
+
+        //массив для последовательности
+        int[] dp = new int[n];
+        for (int i = 0; i < n; i++) {
+            dp[i] = 1;
+        }
+        //динамическое программирование, если предыдущий элмент меньше текущего продлевает последовательность
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (m[i] > m[j]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+            }
+        }
+
+        //поиск максимума
+        for (int i = 0; i < n; i++) {
+            result = Math.max(result, dp[i]);
+        }
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
     }
