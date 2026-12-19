@@ -43,7 +43,6 @@ public class C_LongNotUpSubSeq {
         InputStream stream = B_LongDivComSubSeq.class.getResourceAsStream("dataC.txt");
         C_LongNotUpSubSeq instance = new C_LongNotUpSubSeq();
         int result = instance.getNotUpSeqSize(stream);
-        System.out.print(result);
     }
 
     int getNotUpSeqSize(InputStream stream) throws FileNotFoundException {
@@ -60,8 +59,59 @@ public class C_LongNotUpSubSeq {
         //тут реализуйте логику задачи методами динамического программирования (!!!)
         int result = 0;
 
+        //массив для невозростающей подпоследовательности
+        int[] dp = new int[n];
+        int[] parent = new int[n]; //индекс предыдущего элемента
+
+        //бинарный поиск
+        int[] tails = new int[n];
+        int len = 0; //начальня максимальная длина последовательности
+        for (int i = 0; i < n; i++) { //ищем первый элемент который меньше m
+            int left = 0, right = len;
+            while (left < right) {
+                int mid = (left + right) / 2; //если элемент в середине больше m, то m ставим правее
+                if (m[tails[mid]] >= m[i]) {
+                    left = mid + 1;
+                } else {
+                    right = mid; // меньше - левее
+                }
+            }
+
+            dp[i] = left + 1;
+
+            if (left > 0) {
+                parent[i] = tails[left - 1];
+            } else {
+                parent[i] = -1;
+            }
+
+            tails[left] = i;
+
+            if (left == len) {
+                len++;
+            }
+        }
+
+        //индекс последнего элемента
+        int lastIndex = tails[len - 1];
+        int[] indices = new int[len];
+        int current = lastIndex;
+        for (int i = len - 1; i >= 0; i--) {
+            indices[i] = current;
+            current = parent[current];
+        }
+
+        result = len;
+
 
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
+
+        //вывод результатов
+        System.out.println(result);
+        for (int idx : indices) {
+            System.out.print((idx + 1) + " ");
+        }
+
         return result;
     }
 
