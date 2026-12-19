@@ -69,9 +69,52 @@ public class A_QSort {
         //тут реализуйте логику задачи с применением быстрой сортировки
         //в классе отрезка Segment реализуйте нужный для этой задачи компаратор
 
+        //сортируем отрезки
+        java.util.Arrays.sort(segments);
 
+        //сортируем отрезки по концу
+        Segment[] segmentsByEnd = segments.clone();
+        java.util.Arrays.sort(segmentsByEnd, (s1, s2) -> Integer.compare(s1.stop, s2.stop));
+
+        //расчёт
+        for (int i = 0; i < m; i++) {
+            int x = points[i];
+            int started = upperBoundStart(segments, x); //сколько отрезков началось до х
+            int ended = lowerBoundEnd(segmentsByEnd, x); //сколько отрезков закончилось до конца
+            result[i] = started - ended; //разность между значениями
+        }
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
+    }
+
+    //сколько отрезков началось до х
+    private int upperBoundStart(Segment[] segments, int x) {
+        int left = 0;
+        int right = segments.length;
+        while (left < right) {
+            int mid = (left + right) / 2;
+            if (segments[mid].start <= x) {
+                left = mid + 1;
+            } else {
+                right = mid;
+            }
+        }
+        return left;
+    }
+
+    //сколько отрезков закончилось до конца х
+    private int lowerBoundEnd(Segment[] segments, int x) {
+        int left = 0;
+        int right = segments.length;
+        while (left < right) {
+            int mid = (left + right) / 2;
+            if (segments[mid].stop < x) {
+                left = mid + 1;
+            } else {
+                right = mid;
+            }
+        }
+        return left;
     }
 
     //отрезок
@@ -80,18 +123,24 @@ public class A_QSort {
         int stop;
 
         Segment(int start, int stop) {
-            this.start = start;
-            this.stop = stop;
             //тут вообще-то лучше доделать конструктор на случай если
             //концы отрезков придут в обратном порядке
+            if (start > stop) {
+                this.start = stop;
+                this.stop = start;
+            } else {
+            this.start = start;
+            this.stop = stop;
+        }
         }
 
         @Override
-        public int compareTo(Segment o) {
-            //подумайте, что должен возвращать компаратор отрезков
-
-            return 0;
+            public int compareTo(Segment o) {
+                //сортировка по началу, если начала равны — по концу
+                if (this.start != o.start) {
+                    return Integer.compare(this.start, o.start);
+                }
+                return Integer.compare(this.stop, o.stop);
+            }
         }
     }
-
-}
