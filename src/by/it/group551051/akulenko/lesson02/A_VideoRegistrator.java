@@ -2,6 +2,7 @@ package by.it.group551051.akulenko.lesson02;
 
 import java.util.ArrayList;
 import java.util.List;
+
 /*
 Даны события events
 реализуйте метод calcStartTimes, так, чтобы число включений регистратора на
@@ -25,18 +26,32 @@ public class A_VideoRegistrator {
         //timeWorkDuration время работы видеокамеры после старта
         List<Double> result;
         result = new ArrayList<>();
-        int i = 0;                              //i - это индекс события events[i]
+
+        int i = 0;    //i - это индекс события events[i]
+
         //Комментарии от проверочного решения сохранены для подсказки, но вы можете их удалить.
         //Подготовка к жадному поглощению массива событий
         //hint: сортировка Arrays.sort обеспечит скорость алгоритма
         //C*(n log n) + C1*n = O(n log n)
+        // сортируем по времени
+        java.util.Arrays.sort(events);
+
+        int n = events.length;
 
         //пока есть незарегистрированные события
+        while (i < n) {
         //получим одно событие по левому краю
+            double startTime = events[i];
         //и запомним время старта видеокамеры
+            result.add(startTime);
         //вычислим момент окончания работы видеокамеры
+            double endTime = startTime + workDuration;
         //и теперь пропустим все покрываемые события
         //за время до конца работы, увеличивая индекс
+            while (i < events.length && events[i] <= endTime) {
+                i++;
+            }
+        }
 
 
         return result;                        //вернем итог
