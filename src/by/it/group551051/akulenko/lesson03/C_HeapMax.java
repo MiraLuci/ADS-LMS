@@ -74,23 +74,66 @@ public class C_HeapMax {
         //Будет мало? Ну тогда можете его собрать как Generic и/или использовать в варианте B
         private List<Long> heap = new ArrayList<>();
 
-        int siftDown(int i) { //просеивание вверх
-
+        int siftUp(int i) { //просеивание вверх
+            while (i > 0) {
+                int parent = (i - 1) / 2;
+                    if (heap.get(i) > heap.get(parent)) {
+                        //если условие выполняется и элемент больше родителя то
+                        // поменяем местами текущий элемент и родителя
+                        Long temp = heap.get(i);
+                        heap.set(i, heap.get(parent));
+                        heap.set(parent, temp);
+                        i = parent;}
+                    else {break; // если всё в порядке, то прерываем операцию
+                    }
+                }
             return i;
         }
 
-        int siftUp(int i) { //просеивание вниз
+        //просеиванием вниз пока элемент меньше одного из детей
+        int siftDown(int i) {
+            int n = heap.size();
+                while (true) {
+                    int left = 2 * i + 1;  //левый ребёнок
+                    int right = 2 * i + 2; //правый ребёнок
+                    int largest = i;//текущий элемент
 
+                    //поиск самого большого элемента среди текущего, левого и правого
+                    if (left < n && heap.get(left) > heap.get(largest)) {
+                        largest = left;
+                    }
+                    if (right < n && heap.get(right) > heap.get(largest)) {
+                        largest = right;
+                    }
+
+                    // Если самый большой не является текущим, то меняем их местами
+                    if (largest != i) {
+                        Long temp = heap.get(i);
+                        heap.set(i, heap.get(largest));
+                        heap.set(largest, temp);
+                        i = largest;
+                    } else {
+                        break; // если всё в порядке, то прерываем операцию
+                    }
+                }
             return i;
         }
 
-        void insert(Long value) { //вставка
+        void insert(Long value) { //вставка нового элемента
+                heap.add(value);  //добавляем элемент в конец
+                siftUp(heap.size() - 1);  //просеиваем вверх
         }
 
         Long extractMax() { //извлечение и удаление максимума
-            Long result = null;
+                Long max = heap.get(0);
+                Long last = heap.remove(heap.size() - 1);
 
-            return result;
+                if (!heap.isEmpty()) {
+                    heap.set(0, last); //ставим последний элемент на месте корня
+                    siftDown(0); //просеиваем вниз
+                }
+
+                return max;
         }
         //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! КОНЕЦ ЗАДАЧИ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
     }
