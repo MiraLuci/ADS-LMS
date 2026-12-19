@@ -28,7 +28,6 @@ import java.util.Scanner;
 
 */
 
-
 public class C_QSortOptimized {
 
     public static void main(String[] args) throws FileNotFoundException {
@@ -63,10 +62,83 @@ public class C_QSortOptimized {
         }
         //тут реализуйте логику задачи с применением быстрой сортировки
         //в классе отрезка Segment реализуйте нужный для этой задачи компаратор
+        //быстрая сортировка
+        quickSort3Way(segments, 0, n - 1);
 
+        for (int i = 0; i < m; i++) {
+            int x = points[i];
 
-        //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
+            //сколько отрезков началось до х
+            int left = 0;
+            int right = n;
+            while (left < right) {
+                int mid = (left + right) / 2;
+                if (segments[mid].start <= x) {
+                    left = mid + 1;
+                } else {
+                    right = mid;
+                }
+            }
+            int firstGreater = left;
+
+            //сколько отрезков закончилось до конца х
+            int count = 0;
+            for (int j = 0; j < firstGreater; j++) {
+                if (segments[j].stop >= x) {
+                    count++;
+                }
+            }
+            result[i] = count;
+        }
+
+            //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
+    }
+
+    //быстрая сортировка с 3-разбиением и элиминацией хвостовой рекурсии
+    private void quickSort3Way(Segment[] a, int low, int high) {
+        while (low < high) {
+            //опорный элемент
+            int mid = low + (high - low) / 2;
+            Segment pivot = a[mid];
+
+            // 3-разбиение
+            int lt = low;
+            int gt = high;
+            int i = low;
+
+            while (i <= gt) {
+                int cmp = a[i].compareTo(pivot);
+                if (cmp < 0) {
+                    //элемент меньше опорного, то меняем с левой границей
+                    swap(a, lt, i);
+                    lt++;
+                    i++;
+                } else if (cmp > 0) {
+                    // если наоборот, то с правой границей
+                    swap(a, i, gt);
+                    gt--;
+                } else {
+                    //элемент=опорному
+                    i++;
+                }
+            }
+
+            // Рекурсивная сортировка
+            if (lt - low < high - gt) {
+                quickSort3Way(a, low, lt - 1);
+                low = gt + 1;
+            } else {
+                quickSort3Way(a, gt + 1, high);
+                high = lt - 1;
+            }
+        }
+    }
+
+    private void swap(Segment[] a, int i, int j) {
+        Segment temp = a[i];
+        a[i] = a[j];
+        a[j] = temp;
     }
 
     //отрезок
@@ -75,14 +147,23 @@ public class C_QSortOptimized {
         int stop;
 
         Segment(int start, int stop) {
-            this.start = start;
-            this.stop = stop;
+            if (start > stop) {
+                this.start = stop;
+                this.stop = start;
+            } else {
+                this.start = start;
+                this.stop = stop;
+            }
         }
 
         @Override
         public int compareTo(Object o) {
-            //подумайте, что должен возвращать компаратор отрезков
-            return 0;
+            //сортировка по началу, если начала равны — по концу
+            Segment other = (Segment) o;
+            if (this.start != other.start) {
+                return Integer.compare(this.start, other.start);
+            }
+            return Integer.compare(this.stop, other.stop);
         }
     }
 
