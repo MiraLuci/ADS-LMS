@@ -54,11 +54,54 @@ public class C_GetInversions {
         for (int i = 0; i < n; i++) {
             a[i] = scanner.nextInt();
         }
-        int result = 0;
+
         //!!!!!!!!!!!!!!!!!!!!!!!!     тут ваше решение   !!!!!!!!!!!!!!!!!!!!!!!!
-
-
+       //рекурсивная процедура для подсчёта инверсий
+        int result = mergeSortAndCount(a, 0, n - 1);
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
     }
+
+    //рекурсивный метод
+    private int mergeSortAndCount(int[] a, int left, int right) {
+        if (left >= right) return 0; //если нет инверсий
+
+        int mid = (left + right) / 2;
+        int count = 0;
+        count += mergeSortAndCount(a, left, mid); //считаем инверсии в левой половине
+        count += mergeSortAndCount(a, mid + 1, right); //в правой половине
+        count += mergeAndCount(a, left, mid, right); //сливаем результат
+
+        return count;
+    }
+
+        private int mergeAndCount(int[] a, int left, int mid, int right) {
+            int[] temp = new int[right - left + 1]; //массив для отсортированного результата
+            int i = left; //левая часть
+            int j = mid + 1; //правая
+            int k = 0; //временный массив
+            int inversions = 0; // Счетчик
+
+            //если есть элементы в частях, то берем меньший элемент
+            while (i <= mid && j <= right) {
+                if (a[i] <= a[j]) {
+                    temp[k++] = a[i++];
+                } else {
+                    inversions += (mid - i + 1); // Добавляем int к int
+                    temp[k++] = a[j++];
+                }
+            }
+
+            while (i <= mid)
+                temp[k++] = a[i++];  //дописываем элементы из левой части
+            while (j <= right)
+                temp[k++] = a[j++]; //дописываем элементы из правой
+
+            //возвращаем полученное значение в исходный массив
+            for (int p = 0; p < temp.length; p++) {
+                a[left + p] = temp[p];
+            }
+
+            return inversions;
+        }
 }
