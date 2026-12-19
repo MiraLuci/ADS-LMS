@@ -37,8 +37,16 @@ public class B_Knapsack {
             gold[i]=scanner.nextInt();
         }
 
+        //максимальный вес золота в рюкзаке
+        int[] dp = new int[w + 1];
 
-        int result = 0;
+        for (int g : gold) {
+            for (int i = w; i >= g; i--) { //перебираем вместимость рюкзака с самого большого к меньшему слитку
+                dp[i] = Math.max(dp[i], dp[i - g] + g); //если полученное значение лучше, то обновляем
+            }
+        }
+
+        int result = dp[w];
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
     }
