@@ -41,13 +41,27 @@ public class A_EditDist {
 
     int getDistanceEdinting(String one, String two) {
         //!!!!!!!!!!!!!!!!!!!!!!!!!     НАЧАЛО ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
+        int result = recDistance(one, two, one.length(), two.length());
 
-
-        int result = 0;
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
     }
 
+    //рекурсивная функция
+    private int recDistance(String one, String two, int i, int j) {
+        if (i == 0) return j; //если строка пуста, то расстояние -  длина другой строки
+        if (j == 0) return i; //если строка пуста, то расстояние -  длина другой строки
+
+        if (one.charAt(i - 1) == two.charAt(j - 1)) { //если последние цифы совпадают
+            return recDistance(one, two, i - 1, j - 1);
+        }
+
+        return 1 + Math.min(
+                Math.min(recDistance(one, two, i - 1, j), //удаляем символ из первой
+                        recDistance(one, two, i, j - 1)), //вставляем символ во вторую
+                recDistance(one, two, i - 1, j - 1) //заменяем символ
+        );
+    }
 
     public static void main(String[] args) throws FileNotFoundException {
         InputStream stream = A_EditDist.class.getResourceAsStream("dataABC.txt");
