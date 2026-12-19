@@ -55,10 +55,24 @@ public class A_BinaryFind {
         int[] result = new int[k];
         for (int i = 0; i < k; i++) {
             int value = scanner.nextInt();
-            //тут реализуйте бинарный поиск индекса
+            //бинарный поиск индекса
+            int left = 0; //начало отрезка
+            int right = n - 1; //конец отрезка
+            int foundIndex = -1; //переменная для хранения результата
 
+            while (left <= right) {
+                int mid = (left + right) / 2; //находим середину отрезка
 
-            result[i] = 0;
+                if (a[mid] == value) { //сравниваем элемент середины с исходным
+                    foundIndex = mid + 1; //+1 из-за смещения
+                    break;
+                } else if (a[mid] < value) { //элемент середины меньше исходного
+                    left = mid + 1; //сдвигаем границу влево
+                } else {
+                    right = mid - 1; //сдвигаем границу вправо
+                }
+            }
+            result[i] = foundIndex; //вывод результата
         }
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
