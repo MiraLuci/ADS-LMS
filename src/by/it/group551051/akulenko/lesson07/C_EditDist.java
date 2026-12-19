@@ -50,9 +50,62 @@ public class C_EditDist {
 
     String getDistanceEdinting(String one, String two) {
         //!!!!!!!!!!!!!!!!!!!!!!!!!     НАЧАЛО ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
+        int n = one.length();
+        int m = two.length();
 
+        //таблица
+        int[][] dp = new int[n + 1][m + 1];
 
-        String result = "";
+        //если строка пуста, то расстояние -  длина другой строки
+        for (int i = 0; i <= n; i++) dp[i][0] = i;
+        for (int j = 0; j <= m; j++) dp[0][j] = j;
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) {
+                if (one.charAt(i - 1) == two.charAt(j - 1)) {
+                    dp[i][j] = dp[i - 1][j - 1];
+                } else {
+                    dp[i][j] = 1 + Math.min(
+                            Math.min(dp[i - 1][j], //удаляем символ из первой
+                                    dp[i][j - 1]), //вставляем символ во вторую
+                            dp[i - 1][j - 1]   //заменяем символ
+                    );
+                }
+            }
+        }
+
+        //восстановить последовательность
+        StringBuilder sb = new StringBuilder();
+        int i = n, j = m;
+
+        while (i > 0 || j > 0) {
+            if (i > 0 && j > 0 && one.charAt(i - 1) == two.charAt(j - 1)
+                    && dp[i][j] == dp[i - 1][j - 1]) {
+                //совпадение символом т.е. копирование
+                sb.append("#,");
+                i--;
+                j--;
+            } else if (i > 0 && dp[i][j] == dp[i - 1][j] + 1) { //удаление символа из первой
+                sb.append("-").append(one.charAt(i - 1)).append(",");
+                i--;
+            } else if (j > 0 && dp[i][j] == dp[i][j - 1] + 1) {   //вставка символа во вторую
+                sb.append("+").append(two.charAt(j - 1)).append(",");
+                j--;
+            } else { //замена символа
+                sb.append("~").append(two.charAt(j - 1)).append(",");
+                i--;
+                j--;
+            }
+        }
+
+        //поворот полученной последовательности
+        String[] ops = sb.toString().split(",");
+        StringBuilder resultBuilder = new StringBuilder();
+        for (int k = ops.length - 1; k >= 0; k--) {
+            resultBuilder.append(ops[k]).append(",");
+        }
+
+        String result = resultBuilder.toString();
         //!!!!!!!!!!!!!!!!!!!!!!!!!     КОНЕЦ ЗАДАЧИ     !!!!!!!!!!!!!!!!!!!!!!!!!
         return result;
     }
