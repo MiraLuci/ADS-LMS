@@ -41,15 +41,36 @@ public class C_GreedyKnapsack {
         System.out.printf("Всего предметов: %d. Рюкзак вмещает %d кг.\n", n, W);
 
         //тут необходимо реализовать решение задачи
-        //итогом является максимально воможная стоимость вещей в рюкзаке
+        //итогом является максимально возможная стоимость вещей в рюкзаке
         //вещи можно резать на кусочки (непрерывный рюкзак)
         double result = 0;
         //тут реализуйте алгоритм сбора рюкзака
         //будет особенно хорошо, если с собственной сортировкой
         //кроме того, можете описать свой компаратор в классе Item
+        //соритруем по убыванию стоимости
+        java.util.Arrays.sort(items);
 
-        //ваше решение.
+        double currentWeight = 0; //текущий вес
 
+        //проходим по всему рюкзаку
+        for (Item item : items) {
+            if (currentWeight >= W) {  //если места нет, то прерывает выполнение
+                break;
+            }
+            //вычисляем свободное место
+            double freeSpace = W - currentWeight;
+
+            //помещается предмет полностбю-добавляем
+            if (item.weight <= freeSpace) {
+                result += item.cost;
+                currentWeight += item.weight;
+            } else {
+                //если чатсть, то ищем сколько по весу влезает и находим стоимость части
+                double partCost = ((double) item.cost / item.weight) * freeSpace;
+                result += partCost;
+                currentWeight += freeSpace; // Рюкзак заполнен полностью
+            }
+        }
 
         System.out.printf("Удалось собрать рюкзак на сумму %f\n", result);
         return result;
@@ -74,10 +95,11 @@ public class C_GreedyKnapsack {
 
         @Override
         public int compareTo(Item o) {
-            //тут может быть ваш компаратор
+            // Сортируем по убыванию стоимости
+            double thisRatio = (double) this.cost / this.weight;
+            double otherRatio = (double) o.cost / o.weight;
+            return Double.compare((double) o.cost / o.weight, (double) this.cost / this.weight);
 
-
-            return 0;
         }
     }
 }
