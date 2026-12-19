@@ -2,6 +2,8 @@ package by.it.group551051.akulenko.lesson03;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 // Lesson 3. B_Huffman.
@@ -56,12 +58,33 @@ public class B_Huffman {
         Integer count = scanner.nextInt();
         Integer length = scanner.nextInt();
         //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! НАЧАЛО ЗАДАЧИ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-        //тут запишите ваше решение
+        //создаём словарь для перевода
+        java.util.Map<String, String> codes = new java.util.HashMap<>();
 
+        //считываем код символов
+        for (int i = 0; i < count; i++) {
+            String letter = scanner.next(); //читаем букву с двоеточием "a:"
+            String code = scanner.next(); //читаем код буквы
+            letter = letter.substring(0, 1); //убираем
+            codes.put(code, letter); //кладём букву с словаоь
+        }
+        //читаем закодированную строку
+        String encoded = scanner.next();
 
-        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! КОНЕЦ ЗАДАЧИ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
+        //декодер
+        //накапливаем биты пока не получим букву
+        StringBuilder current = new StringBuilder();
+        for (char c : encoded.toCharArray()) {
+            current.append(c);
+            //проверяем словарь, если есть совпадение, то мы получили букву и добавляем её в результат
+            if (codes.containsKey(current.toString())) {
+                result.append(codes.get(current.toString()));
+                //очистка данных для сборки следующей буквы
+                current.setLength(0);
+            }
+        }
+
+            //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! КОНЕЦ ЗАДАЧИ !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
         return result.toString(); //01001100100111
     }
-
-
 }
